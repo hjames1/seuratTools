@@ -18,7 +18,11 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
 <!-- badges: end -->
 
-The goal of seuratTools is to ...
+`seuratTools` 是一个面向 Seurat 对象的轻量级统计可视化扩展包，重点放在：
+
+- 单个分组与其余分组的 pooled expression comparison
+- 两个条件在多个细胞群之间的表达差异比较
+- 空间转录组 spot / region 的表达比较
 
 ## Installation
 
@@ -28,6 +32,12 @@ You can install the development version of seuratTools from [GitHub](https://git
 # install.packages("devtools")
 devtools::install_github("hjames1/seuratTools")
 ```
+
+## Core functions
+
+- `VlnPlot_pooled_test()`: 对每个分组执行 one-vs-rest 检验，并将显著性直接标在 Seurat 小提琴图上。
+- `PlotCompareExpression()`: 在多个细胞群中比较两个条件下的表达差异，返回带统计标注的分面箱线图。
+- `SpatialCompareExpression()`: 面向带空间图像的 Seurat 对象，比较空间分区或 spot group 的表达差异。
 
 ## Example
 
@@ -99,3 +109,31 @@ PlotCompareExpression(
   p.adjust.method = NULL # 传入 NULL 来跳过校正
 )
 ```
+
+## Spatial transcriptomics
+
+`SpatialCompareExpression()` 适用于带有空间图像的 Seurat 对象。它支持两类常见用法：
+
+```r
+# 1. 比较不同空间分区 / 区域的表达（one-vs-rest）
+SpatialCompareExpression(
+  seurat_obj = spatial_obj,
+  feature = "CXCL13",
+  group.by = "region_label"
+)
+
+# 2. 在每个空间分区中比较两个条件
+SpatialCompareExpression(
+  seurat_obj = spatial_obj,
+  feature = "CXCL13",
+  group.by = "region_label",
+  split.by = "condition",
+  p.adjust.method = "BH"
+)
+```
+
+建议空间对象至少在 metadata 中包含：
+
+- 一个区域或 spot 分组列，例如 `region_label`
+- 一个条件列，例如 `condition`（仅在提供 `split.by` 时需要）
+- 可选的 `in_tissue` 列；如果存在，函数默认只保留组织内 spot

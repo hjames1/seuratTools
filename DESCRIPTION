@@ -1,10 +1,13 @@
 Package: seuratTools
-Title: What the Package Does (One Line, Title Case)
+Title: Statistical Visualization Helpers for Seurat and Spatial Data
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"),
-           comment = c(ORCID = "YOUR-ORCID-ID"))
-Description: What the package does (one paragraph).
+    person("H", "James", , "first.last@example.com", role = c("aut", "cre"))
+Description: Provides helper functions for statistical comparison plots built
+    on top of Seurat objects. The package currently includes pooled-group
+    violin plots, grouped condition-wise expression comparison plots, and an
+    initial helper for spatial transcriptomics expression comparison across
+    spatial regions or spot groups.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
